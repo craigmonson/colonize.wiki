@@ -1,6 +1,13 @@
 
 The best way to get setup a brand new project is to use the built-in `init` and `generate` commands to build your settings file(s) and basic project structure. A couple simple commands can get you most of the way towards having a running project, where you will only need to update your environment variables and terraform templates.
 
+**Table of Contents**
+* [Initializing the Project](#initializing-the-project)
+  * [Interactive Configuration](#interactive-configuration)
+  * [Non-Interactive Configuration](#non-interactive-configuration)
+* [Generating a Project Skeleton](#generating-a-project-skeleton
+* [TL;DR](#tl-dr)
+
 ## Initializing the Project
 A new project can be started in an interactive or non-interactive fashion.
 
@@ -132,3 +139,4 @@ RECAP ************************************************************************
 Completed successfully!
 ```
 
+## TL;DR
