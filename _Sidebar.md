@@ -1,19 +1,18 @@
 
 **Intro**
-[[Why Colonize?]]
+
+* [[Why Colonize?]]
 
 **Installation**
-[[Go Installation]]
-[[Binary Installation]]
+* [[Go Installation]]
+* [[Binary Installation]]
 
 **Getting Started**
-[[Commands]]
-
-**Development**
+* [[Commands]]
 
 **Workflows**
-[[Creating a New Project]]
-[[Planning and Applying Infrastructure]]
+* [[Creating a New Project]]
+* [[Planning and Applying Infrastructure]]
 
 **Contribute**
-[[How to Contribute]]
+* [[How to Contribute]]
