@@ -154,14 +154,24 @@ Again, our initial project structure is as follows:
 ## TL;DR
 If you wish you forgo the explanation and want a plain example script to quickly generate a project structure to start with, then look no further.
 
-The following commands will create a new project with `dev`, `test`, `stage`, and `prod` environments, a leaf called `vpc` at the top-level branch, a branch called `myapp`, and leafs named `security_groups`, `database`, and `instances` under the `myapp` branch.
+The following commands will create a new AWS project with `dev`, `test`, `stage`, and `prod` environments, a leaf called `vpc` at the top-level branch, a branch called `myapp`, and leafs named `security_groups`, `database`, and `instances` under the `myapp` branch.
 
 ```
 #!/bin/bash
 colonize init --accept-defaults --environments dev,test,stage,prod
 colonize generate leaf vpc
 colonize generate branch myapp --leafs security_groups,database,instances
+echo 'provider "aws" { region = "${var.region}" }' > env/provider.tf
+cat <<EOF > env/remote_setup.sh
+#!/bin/bash
+terraform remote config \\
+  -backend=s3 \\
+  -backend-config="region=\${var.region}" \\
+  -backend-config="bucket=terraform-states-\${var.environment}" \\
+  -backend-config="key=\${var.environment}/\${var.tmpl_path_dashed}_\${var.environment}.tfstate"
+EOF
 ```
+> **Note:** You may want or need to update the remote config information for your own needs/naming conventions/strategies
 
 Which will produce the following project structure:
 ```
@@ -171,6 +181,8 @@ Which will produce the following project structure:
 ├── env
 │   ├── dev.tfvars
 │   ├── prod.tfvars
+│   ├── provider.tf
+│   ├── remote_setup.sh
 │   ├── stage.tfvars
 │   └── test.tfvars
 ├── myapp
@@ -190,4 +202,4 @@ Which will produce the following project structure:
     └── main.tf
 ```
 
-The `build_order.txt` files will also already be setup to execute in the correct order.
+The `build_order.txt` files will also already be setup to execute in the correct order. Now you will only need to fill in the `.tf` and `.tfvars` files for your project and then apply the infrastructure
