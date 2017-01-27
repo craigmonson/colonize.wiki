@@ -6,6 +6,9 @@ The best way to get setup a brand new project is to use the built-in `init` and 
   * [Interactive Configuration](#interactive-configuration)
   * [Non-Interactive Configuration](#non-interactive-configuration)
 * [Generating a Project Skeleton](#generating-a-project-skeleton)
+* [A Leaf for the VPC](#a-leaf-for-the-vpc)
+* [A Branch for Application Infrastructure](#a-branch-for-application-infrastructure)
+* [Provider and Remote Config](#provider-and-remote-config)
 * [TL;DR](#tldr)
 
 ## Initializing the Project
@@ -151,6 +154,13 @@ Again, our initial project structure is as follows:
 
 ## Generating a Project Skeleton
 
+### A Leaf for the VPC
+
+### A Branch for Application Infrastructure
+
+### Provider and Remote Config
+
+
 ## TL;DR
 If you wish you forgo the explanation and want a plain example script to quickly generate a project structure to start with, then look no further.
 
@@ -171,7 +181,6 @@ terraform remote config \\
   -backend-config="key=\${var.environment}/\${var.tmpl_path_dashed}_\${var.environment}.tfstate"
 EOF
 ```
-> **Note:** You may want or need to update the remote config information for your own needs/naming conventions/strategies
 
 Which will produce the following project structure:
 ```
@@ -203,3 +212,5 @@ Which will produce the following project structure:
 ```
 
 The `build_order.txt` files will also already be setup to execute in the correct order. Now you will only need to fill in the `.tf` and `.tfvars` files for your project and then apply the infrastructure
+
+> **Note:** This is meant as an example and you many need to update the leaf/branch names and/or the provider & remote_setup files.
