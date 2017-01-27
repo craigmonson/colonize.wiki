@@ -5,8 +5,8 @@ The best way to get setup a brand new project is to use the built-in `init` and 
 * [Initializing the Project](#initializing-the-project)
   * [Interactive Configuration](#interactive-configuration)
   * [Non-Interactive Configuration](#non-interactive-configuration)
-* [Generating a Project Skeleton](#generating-a-project-skeleton
-* [TL;DR](#tl-dr)
+* [Generating a Project Skeleton](#generating-a-project-skeleton)
+* [TL;DR](#tldr)
 
 ## Initializing the Project
 A new project can be started in an interactive or non-interactive fashion.
@@ -138,5 +138,17 @@ Creating prod environment variable file...
 RECAP ************************************************************************
 Completed successfully!
 ```
+
+Again, our initial project structure is as follows:
+```
+.
+├── .colonize.yaml
+├── build_order.txt
+└── env
+    ├── dev.tfvars
+    └── prod.tfvars
+```
+
+## Generating a Project Skeleton
 
 ## TL;DR
