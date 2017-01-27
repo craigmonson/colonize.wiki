@@ -152,3 +152,42 @@ Again, our initial project structure is as follows:
 ## Generating a Project Skeleton
 
 ## TL;DR
+If you wish you forgo the explanation and want a plain example script to quickly generate a project structure to start with, then look no further.
+
+The following commands will create a new project with `dev`, `test`, `stage`, and `prod` environments, a leaf called `vpc` at the top-level branch, a branch called `myapp`, and leafs named `security_groups`, `database`, and `instances` under the `myapp` branch.
+
+```
+#!/bin/bash
+colonize init --accept-defaults --environments dev,test,stage,prod
+colonize generate leaf vpc
+colonize generate branch myapp --leafs security_groups,database,instances
+```
+
+Which will produce the following project structure:
+```
+.
+├── .colonize.yaml
+├── build_order.txt
+├── env
+│   ├── dev.tfvars
+│   ├── prod.tfvars
+│   ├── stage.tfvars
+│   └── test.tfvars
+├── myapp
+│   ├── build_order.txt
+│   ├── database
+│   │   └── main.tf
+│   ├── env
+│   │   ├── dev.tfvars
+│   │   ├── prod.tfvars
+│   │   ├── stage.tfvars
+│   │   └── test.tfvars
+│   ├── instances
+│   │   └── main.tf
+│   └── security_groups
+│       └── main.tf
+└── vpc
+    └── main.tf
+```
+
+The `build_order.txt` files will also already be setup to execute in the correct order.
