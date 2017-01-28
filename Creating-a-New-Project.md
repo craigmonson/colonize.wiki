@@ -6,9 +6,9 @@ The best way to get setup a brand new project is to use the built-in `init` and 
   * [Interactive Configuration](#interactive-configuration)
   * [Non-Interactive Configuration](#non-interactive-configuration)
 * [Generating a Project Skeleton](#generating-a-project-skeleton)
-* [A Leaf for the VPC](#a-leaf-for-the-vpc)
-* [A Branch for Application Infrastructure](#a-branch-for-application-infrastructure)
-* [Provider and Remote Config](#provider-and-remote-config)
+  * [A Leaf for the VPC](#a-leaf-for-the-vpc)
+  * [A Branch for Application Infrastructure](#a-branch-for-application-infrastructure)
+  * [Provider and Remote Config](#provider-and-remote-config)
 * [Quick Start](#quick-start)
 
 ## Initializing the Project
