@@ -1,6 +1,5 @@
 
 **Intro**
-
 * [[Why Colonize?]]
 
 **Installation**
@@ -8,9 +7,12 @@
 * [[Binary Installation]]
 
 **Getting Started**
+* [[Configuration]]
+* [[Environments]]
+* [[Branches & Leafs]]
 * [[Commands]]
 
-**Workflows**
+**Workflows and Examples**
 * [[Creating a New Project]]
 * [[Planning and Applying Infrastructure]]
 
