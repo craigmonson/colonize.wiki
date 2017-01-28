@@ -11,6 +11,13 @@
 * [[Environments]]
 * [[Branches & Leafs]]
 * [[Commands]]
+  * [[Init]]
+  * [[Generate]]
+  * [[Prep]]
+  * [[Plan]]
+  * [[Apply]]
+  * [[Clean]]
+  * [[Destroy]]
 
 **Workflows and Examples**
 * [[Creating a New Project]]
