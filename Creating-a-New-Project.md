@@ -9,7 +9,7 @@ The best way to get setup a brand new project is to use the built-in `init` and 
 * [A Leaf for the VPC](#a-leaf-for-the-vpc)
 * [A Branch for Application Infrastructure](#a-branch-for-application-infrastructure)
 * [Provider and Remote Config](#provider-and-remote-config)
-* [TL;DR](#tldr)
+* [Quick Start](#quick-start)
 
 ## Initializing the Project
 A new project can be started in an interactive or non-interactive fashion.
@@ -222,8 +222,8 @@ terraform remote config \
 ```
 This script will setup remote state to look into a bucket named via the environment being applied, thus isolating environemts states from each other. The key name is based on the leaf name that is being run, with the environment name stored in the file name as well, to ensure there is no confusion of state.
 
-## TL;DR
-If you wish you forgo the explanation and want a plain example script to quickly generate a project structure to start with, then look no further.
+## Quick Start
+If you wish you forgo the explanation above and want a quick example script to quickly generate a project structure to start with, then look no further.
 
 The following commands will create a new AWS project with `dev`, `test`, `stage`, and `prod` environments, a leaf called `vpc` at the top-level branch, a branch called `myapp`, and leafs named `security_groups`, `database`, and `instances` under the `myapp` branch.
 
