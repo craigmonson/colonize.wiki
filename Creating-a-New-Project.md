@@ -153,13 +153,74 @@ Again, our initial project structure is as follows:
 ```
 
 ## Generating a Project Skeleton
+Colonize provides a command for easily generating project structure. The `generate` command. This can be used for generating both leaf and branch structures, including appropriate environment directories, environment tfvars files, main Terraform templates, and build order files.
 
 ### A Leaf for the VPC
+Generating a leaf is very simple, via the generate command. For example, if you wanted to create a leaf that would contain your VPC and related infrastructure, then you could create a `vpc` leaf using the following command.
+
+```
+$ colonize generate leaf vpc
+```
+
+This will produce a `vpc` directory with a `main.tf` file inside it. It will also add `vpc` to the parent branch's build order file, so executing commands in the branch will execute the `vpc` leaf as well.
+
+```
+.
+├── ...
+└── vpc
+    └── main.tf
+```
 
 ### A Branch for Application Infrastructure
 
+Generating a branch is similar to a leaf, however, it will create a full branch structure. This includes the branch directory, an environment directory inside the branch, a build order file inside the branch, and it will update the parent branch's build order file, as well. Additionally, any environment tfvars files defined in the parent branch will get created under the new branch. Optionally, you can pass in a `--leafs` option to create 1 or more leafs under the newly created branch.
+
+For example, let's say we are creating an infrastructure that could support multiple applications in the future, so we decided to create a branch for our first application, `myapp`. This app is very simple and will require `security_groups`, `database`, and `instances`, so we would like a leaf for each of these. We can generate this entire structure at once, using the following command:
+
+```
+$ colonize generate branch myapp --leafs security_groups,database,instances
+```
+
+This will give us the following structure, assuming we have dev, test, stage, and prod environment tfvars files in the parent branch:
+
+```
+├── ...
+└── myapp
+    ├── build_order.txt
+    ├── database
+    │   └── main.tf
+    ├── env
+    │   ├── dev.tfvars
+    │   ├── prod.tfvars
+    │   ├── stage.tfvars
+    │   └── test.tfvars
+    ├── instances
+    │   └── main.tf
+    └── security_groups
+        └── main.tf
+```
+
 ### Provider and Remote Config
 
+The only thing left, in terms of project setup, is defining our Terraform provider and remote setup script. For AWS a very basic provider Terraform template can be defined:
+
+```
+provider "aws" { region = "${var.region}" }
+```
+
+This would get included as `provider.tf` inside the top-level branch's `environment` directory. The above example assumes that you have a variable defined, presumably inside your environment variables files, that defines the AWS region your environment is targetting.
+
+Remote state management is important to Terraform applications, especially those that have multiple developers. It is common practice to store the remote state inside S3 for AWS applications. The following script can get created as `remote_setup.sh` inside the `environment` directory, inside the top-level branch. This script can contain variable interpolations, as Colonize will handle these interpolations for you, allowing you to use Terraform variables to setup your remote state.
+
+```
+#!/bin/bash
+terraform remote config \
+  -backend=s3 \
+  -backend-config="region=${var.region}" \
+  -backend-config="bucket=terraform-states-${var.environment}" \
+  -backend-config="key=${var.tmpl_path_dashed}_${var.environment}.tfstate"
+```
+This script will setup remote state to look into a bucket named via the environment being applied, thus isolating environemts states from each other. The key name is based on the leaf name that is being run, with the environment name stored in the file name as well, to ensure there is no confusion of state.
 
 ## TL;DR
 If you wish you forgo the explanation and want a plain example script to quickly generate a project structure to start with, then look no further.
@@ -178,7 +239,7 @@ terraform remote config \\
   -backend=s3 \\
   -backend-config="region=\${var.region}" \\
   -backend-config="bucket=terraform-states-\${var.environment}" \\
-  -backend-config="key=\${var.environment}/\${var.tmpl_path_dashed}_\${var.environment}.tfstate"
+  -backend-config="key=\${var.tmpl_path_dashed}_\${var.environment}.tfstate"
 EOF
 ```
 
