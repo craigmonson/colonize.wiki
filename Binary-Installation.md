@@ -1,3 +1,4 @@
+**This method will not be supported until the 0.1.0 release, coming soon**
 
 If you do not wish to do the [[Go Installation]], then you may also do a direct binary installation from the prebuilt binaries that we provide.
 
