@@ -35,6 +35,6 @@ In order for a pull request to be accepted, it must pass the following criteria:
 * All bug fixes must have a test case that tests for the bug that has been fixed
 
 
-## Evangelism
+## Spread the Word
 One of the best ways to help Colonize, is to help grow our community and user base. Telling your friends, coworkers, and other communities you are a part of about Colonize and spreading the word is much appreciated. The larger our community, the better we can make Colonize!
 
