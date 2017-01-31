@@ -64,7 +64,7 @@ instances
 
 ## Remote Setup File
 
-The remote setup file is used to configure remote state information. It should be a simple shell script that can be executed to run that calls the `terraform remote config` command with specific options. Additionally, Colonize allows for the remote setup file to user simple variable interpolations with variables defined inside your `tfvars` files. For example, if you have a Terraform variable, `region`, that defines an AWS region name, then you can use `${var.region}` inside your remote setup file to interpolate (as seen in example below). This allows for a single remote setup file to be able to be applied to multiple [[Environments]], even if items such as region, change between [[Environments]
+The remote setup file is used to configure remote state information. It should be a simple shell script that can be executed to run that calls the `terraform remote config` command with specific options. Additionally, Colonize allows for the remote setup file to user simple variable interpolations with variables defined inside your `tfvars` files. For example, if you have a Terraform variable, `region`, that defines an AWS region name, then you can use `${var.region}` inside your remote setup file to interpolate (as seen in example below). This allows for a single remote setup file to be able to be applied to multiple [[Environments]], even if items such as region, change between [[Environments]]
 
 Example remote setup file:
 ```
