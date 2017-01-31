@@ -15,6 +15,7 @@
 **Workflows and Examples**
 * [[Creating a New Project]]
 * [[Planning and Applying Infrastructure]]
+* [[Cleaning Before Changing Environments]]
 
 **Contribute**
 * [[How to Contribute]]
