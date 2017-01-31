@@ -11,7 +11,7 @@ The best way to get setup a brand new project is to use the built-in `init` and 
 
 
 ## Initializing the Project
-While Colonize offers full control over its [[Configuration]], the majority of the time, accepting the defaults is sufficient for configuring Colonize. You likely will have a decent idea of what environments your organization uses for projects, so we can take a shortcut and automatically accept the defaults and configure our environments in a single command.
+While Colonize offers full control over its [[Configuration]], the majority of the time, accepting the defaults is sufficient for configuring Colonize. You likely will have a decent idea of what [[Environments]] your organization uses for projects, so we can take a shortcut and automatically accept the defaults and configure our environments in a single command.
 
 ```
 $ colonize init --accept-defaults --environments dev,prod
