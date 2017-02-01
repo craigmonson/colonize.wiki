@@ -11,7 +11,7 @@ Leafs are endpoints in the directory tree and should contain all functional Terr
 
 ## Branches
 
-Branches are organizational structures that should contain absolutely **NO** functional Terraform code. A Branch should only contain configuration, Leaf endpoints, and nested Branches. 
+Branches are organizational structures that should contain absolutely **NO** functional Terraform code. A Branch should only contain configuration, [Leaf](#leafs) endpoints, and nested Branches. 
 
 * A Branch must have an environment directory and a build order file, as configured in `.colonize.yaml`
 * A Branch can have any number of Leafs or nested Branches
