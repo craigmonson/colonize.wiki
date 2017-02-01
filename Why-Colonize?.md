@@ -20,7 +20,7 @@ Remote state quickly becomes a desirable feature of Terraform, as it allows for 
 
 Colonize offers a simple way to interpolate Terraform variables into the `terraform remote state` commands, via a base script stored in a project's `environment directory`. This script is constructed and executed each Colonize run, to ensure that remote state is always configured and the remote state file is always in sync with the current state of the infrastructure. The ability to use interpolated variables from your projects `*.tfvars` files allows for 1-time setup to handle any kind of state file isolation requirements.
 
-Learn more on the [[Configuration]] wiki.
+_Learn more on the [[Configuration]] wiki._
 
 
 ## Intuitive Execution
@@ -32,4 +32,4 @@ Learn more on the [[Configuration]] wiki.
 ## Free and Open
 Colonize is 100% free and open sourced under the [MIT License](https://opensource.org/licenses/MIT). We value [the open source way](https://opensource.com/open-source-way) and welcome and encourage anyone who wishes to contribute to the Colonize project and community.
 
-Learn more on the [[How to Contribute]] wiki.
+_Learn more on the [[How to Contribute]] wiki._
