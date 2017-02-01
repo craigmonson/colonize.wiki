@@ -30,4 +30,6 @@ Learn more on the [[Configuration]] wiki.
 
 
 ## Free and Open
-Colonize is 100% free and open sourced under the [MIT License](https://opensource.org/licenses/MIT). We value [the open source way](https://opensource.com/open-source-way) and gladly welcome and encourage anyone who wishes to contribute to the Colonize project and community, see [[How to Contribute]].
+Colonize is 100% free and open sourced under the [MIT License](https://opensource.org/licenses/MIT). We value [the open source way](https://opensource.com/open-source-way) and welcome and encourage anyone who wishes to contribute to the Colonize project and community.
+
+Learn more on the [[How to Contribute]] wiki.
