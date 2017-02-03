@@ -8,9 +8,9 @@
 
 **Getting Started**
 * [[Configuration]]
+* [[Commands]]
 * [[Environments]]
 * [[Branches & Leafs]]
-* [[Commands]]
 
 **Workflows and Examples**
 * [[Creating a New Project]]
