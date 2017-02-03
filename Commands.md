@@ -54,7 +54,7 @@ The `branch` sub-command of `generate` is used to generate a Colonize Branch, se
 **Usage**
 
 ```
-colonize generate branch &lt;name&gt; [flags]
+colonize generate branch <name>; [flags]
 
 Flags:
 -l, --leafs   A comma-separated list of leaf names to generate under the new Branch
@@ -71,7 +71,7 @@ The `generate leaf` sub-command is used to create a leaf in the current branch. 
 **Usage**
 
 ```
-colonize generate leaf &lt;name&gt;
+colonize generate leaf <name>;
 ```
 
 
@@ -95,7 +95,7 @@ In summary, the `prep` command will perform the following:
 
 **Usage**
 ```
-colonize prep --environment &lt;env&gt;
+colonize prep --environment <env>
 
 Flags:
 -e, --environment string    (required) prep for the supplied environment
