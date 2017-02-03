@@ -14,21 +14,23 @@ This article describes the various commands and options found in Colonize. Most 
 ## init
 The `init` command is used to initialize a new Colonize project. By default, it will launch an interactive process to assist in configuring Colonize. It is possible to skip the interactive process if the default values are acceptable, making the initialization process much quicker and scriptable. After the process has run, the following can be expected:
 
-* a .colonize.yaml file will have been created
-* an environment directory will have been created
-* a build order file will have been created
-* if environment names were specified:
-  * a .tfvars file for each specified environment will be created inside the `environment directory`
+* A `.colonize.yaml` file will have been created
+* An `environment directory` will have been created
+* A `build order` file will have been created
+* If environment names were specified:
+  * A `.tfvars` file for each specified environment will be created inside the `environment directory`
 
 
-**Usage:**
+**Usage**
 
-```colonize init [flags]```
+```
+colonize init [flags]
 
-**Optional Flags:**
+Flags:
+--accept-defaults      accept all default values & skip the interactive setup
+--environments string  a comma-separated list of environment names to create
 
-**--accept-defaults**: use this flag to automatically accept all default configuration values, skipping the interactive setup<br/>
-**--environments string**: use this flag accompanied with a comma-separated list of environment names to create the project with.
+```
 
 > **NOTE**: If neither flag is used, then the user will be prompted for a list of environments during the interactive initialization process.
 
@@ -36,29 +38,27 @@ The `init` command is used to initialize a new Colonize project. By default, it 
 ## generate
 The `generate` command has several sub-commands that are used to perform actual work. Just running `generate` will not perform any action.
 
-**Usage:** 
-
-```colonize generate [command]```
 
 
 ### generate branch
 The `branch` sub-command of `generate` is used to generate a Colonize Branch, see [[Branches & Leafs]]. Upon execution, the following can be expected:
 
-* a new branch directory will have been created
-* the new branch name will be added to the current branch's build order file
-* if the current branch has environment .tfvars files
-  * the new branch will get empty versions of those same .tfvars files inside its environment directory
-* if a list of leaf names are supplied
-  * each leaf will be generated under the new branch, see [generate leaf](#generate-leaf)
+* A new `Branch directory` will have been created
+* The new `Branch name` will be added to the current Branch's `build order file`
+* if the current `Branch` has environment `.tfvars` files
+  * The new `Branch` will get empty versions of the `.tfvars` files inside its `environment directory`
+* If a list of `Leaf` names are supplied
+  * Each `Leaf` will be generated under the new `Branch`, see [generate leaf](#generate-leaf)
 
 
-**Usage:**
+**Usage**
 
-```colonize generate branch <name> [flags]```
+```
+colonize generate branch &lt;name&gt; [flags]
 
-**Optional Flags:**
-
-**-l, --leafs**: A comma-separated list of leaf names to generate under the new Branch
+Flags:
+-l, --leafs   A comma-separated list of leaf names to generate under the new Branch
+```
 
 
 ### generate leaf
@@ -68,10 +68,10 @@ The `generate leaf` sub-command is used to create a leaf in the current branch. 
 * a main.tf file will be generated inside the leaf's directory
 * the leaf's name will be appended to the parent branch's build order file
 
-**Usage**:
+**Usage**
 
 ```
-colonize generate leaf <name>
+colonize generate leaf &lt;name&gt;
 ```
 
 
@@ -91,6 +91,15 @@ In summary, the `prep` command will perform the following:
 * execute `terraform get -update`
 
 > **NOTE**: Be careful when running `prep` if you have run any vanilla Terraform commands as the `.terraform` directory **WILL** be removed.
+
+
+**Usage**
+```
+colonize prep --environment &lt;env&gt;
+
+Flags:
+-e, --environment string    (required) prep for the supplied environment
+```
 
 
 ## plan
