@@ -5,7 +5,6 @@ The key features in _WHY_ one might want to use Colonize are defined:
 * [Focus on Resource Isolation Through Environments](#environment-isolation)
 * [Automatic Management of Remote State](#remote-state-management)
 * [Intuitive Command Line Execution](#intuitive-execution)
-* [CICD Friendly](#cicd-friendly)
 * [Free and Open](#free-and-open)
 
 
@@ -25,8 +24,6 @@ _Learn more on the [[Configuration]] wiki._
 
 ## Intuitive Execution
 
-
-## CICD Friendly
 
 
 ## Free and Open
