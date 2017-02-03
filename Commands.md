@@ -103,15 +103,81 @@ Flags:
 
 
 ## plan
+The `plan` command essentially wraps the Terraform `plan` command, extending it to run in the environment isolation that Colonize provides. Additionally, remote setup scripts will be run (unless skipped) in order to ensure local state and remote state are in sync before the `plan`. The `plan` command executes in the following order:
+
+* Implicit execution of the `prep` command
+* If `--skip_remote` flag is not supplied
+  * Execute `remote setup script`
+* Execute Terraform's plan command
+
+**Usage**
+```
+colonize plan --environment <env> [flags]
+
+Flags:
+-e, --environment string    (required) prep for the supplied environment
+-r, --skip_remote           skip remote setup
+```
 
 
 ## apply
+The `apply` command essentially wraps the Terraform `apply` command, extending it to run in the environment isolation that Colonize provides. Additionally, remote setup scripts will be run (unless skipped) in order to ensure local state and remote state are in sync before the `apply` and that the remote state is updated after the `apply`. Even though `apply` can be run without `plan` being run first, it is recommended to always run `plan` prior to `apply` so that resources are not inadvertently destroyed.
+
+The `apply` command executes in the following order:
+
+* Implicit execution of the `prep` command
+* If `--skip_remote` flag is not supplied
+  * Execute `remote setup script`
+* Execute Terraform's apply command
+* If `--skip_remote` flag is not supplied
+  * Push remote state
+* If `--skip_remote` and `--remote-state-after-apply` are supplied
+  * Push remote state
+
+
+
+**Usage**
+```
+colonize apply --environment <env> [flags]
+
+Flags:
+-e, --environment string        (required) prep for the supplied environment
+-r, --skip_remote               skip remote setup
+-a, --remote-state-after-apply  push remote state after apply has run
+```
+
+> **NOTE**: It is useful to run the `--skip_remote` and `--remote-state-after-apply` flags on the first execution of your Terraform templates if you are managing a remote state source with Terraform, such as an AWS S3 bucket. This avoids errors trying to pull state before the bucket exists, but will still update the remote state after the apply has been run.
 
 
 ## destroy
+The `destroy` command essentially wraps the Terraform `destroy` command, extending it to run in the environment isolation that Colonize provides. Additionally, remote setup scripts will be run (unless skipped) in order to ensure local state and remote state are in sync before the `destroy`. The `destroy` command executes in the following order:
+
+* Implicit execution of the `prep` command
+* If `--skip_remote` flag is not supplied
+  * Execute `remote setup script`
+* Execute Terraform's destroy command
+
+**Usage**
+```
+colonize destroy --environment <env> [flags]
+
+Flags:
+-e, --environment string    (required) prep for the supplied environment
+-r, --skip_remote           skip remote setup
+```
 
 
 ## clean
+The `clean` command is used to clean a Colonize project. This will remove all artifacts that Colonize generates as well as the `.terraform` directory, and any Terraform plan files.
+
+* Deletes Colonzie artifacts (i.e. combined variables and templates files)
+* Deletes Terraform artifacts (i.e. `.tfplan` files)
+* Deletes `.terraform` directory
+
+**Usage**
+```
+colonize clean
+```
 
 
 ## Examples
@@ -192,4 +258,39 @@ $ colonize generate leaf exleaf
 $ tree exleaf
 exleaf
 └── main.tf
+```
+
+**Ex 6. Prep [dev] Environment***
+```
+$ colonize prep --environment dev
+```
+
+**Ex 7. Plan [dev] Environment***
+```
+$ colonize plan --environment dev
+```
+
+**Ex 8. Plan [dev] Environment and Skip Remote Sync**
+```
+$ colonize plan --environment dev --skip_remote
+```
+
+**Ex 9. Plan [dev] Environment***
+```
+$ colonize apply --environment dev
+```
+
+**Ex 10. Apply [dev] Environment and Skip Remote Sync but Push Remote State Afterwards**
+```
+$ colonize apply --environment dev --skip_remote --remote_state_after_apply
+```
+
+**Ex 11. Destroy [dev] Environment**
+```
+$ colonize destroy --environment dev
+```
+
+**Ex 12. Clean the Project**
+```
+$ colonize clean
 ```
